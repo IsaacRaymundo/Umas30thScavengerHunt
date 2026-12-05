@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#f2f8fb">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>Uma’s 30th</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d6456b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3E30%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    color-scheme: light;
+    --bg: #f2f8fb;
+    --card: #ffffff;
+    --ink: #1f2d3a;
+    --muted: #5f7080;
+    --accent: #d6456b;
+    --accent-ink: #b5304f;
+    --accent-soft: #fbe6ec;
+    --gold: #c98a00;
+    --gold-soft: #fff7e0;
+    --gold-line: #ecd08a;
+    --ok: #2f8f5b;
+    --ok-soft: #e9f6ef;
+    --line: #d5e3ec;
+    --shade: #ffe7a3;
+    --word: #e1eff7;
+    --radius: 14px;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --shadow: 0 1px 2px rgba(31, 45, 58, .05), 0 12px 32px -20px rgba(31, 45, 58, .28);
+  }
+
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -.012em;
+    margin: 0;
+  }
+  p { margin: 0; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  figure { margin: 0; }
+
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: max(14px, env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .small { font-size: 14px; }
+  .muted { color: var(--muted); }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #app:focus, #app:focus-visible { outline: none; }
+
+  /* ---------- Hero & top bar ---------- */
+  .hero { padding: 26px 2px 4px; }
+  .hero h1 { font-size: clamp(38px, 11vw, 50px); margin: 10px 0 14px; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 36ch; }
+  .hero .photo { margin-top: 20px; border-radius: var(--radius); aspect-ratio: 4 / 5; }
+
+  .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: 48px;
+  }
+  .topbar .title { font-family: var(--serif); font-weight: 600; font-size: 17px; }
+  .topbar .count { justify-self: end; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .back {
+    justify-self: start;
+    display: inline-flex; align-items: center; gap: 2px;
+    min-height: 44px; padding: 0 12px 0 4px; margin-left: -4px;
+    border: 0; border-radius: 10px; background: transparent;
+    color: var(--ink); font: 600 15px var(--sans); cursor: pointer;
+  }
+  .back svg { width: 20px; height: 20px; }
+
+  .progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .progress span { height: 4px; border-radius: 4px; background: var(--line); }
+  .progress .done { background: var(--ok); }
+  .progress .next { background: var(--accent); }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    box-shadow: var(--shadow);
+  }
+  .card--pending { border-left: 4px solid var(--accent); }
+  .card--done { border-left: 4px solid var(--ok); }
+  .card--gold { border-left: 4px solid var(--gold); }
+  .card h2 { font-size: 29px; margin-top: 8px; }
+  .card h3 { font-size: 21px; }
+
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .section-note { margin-top: 6px; }
+
+  .clue {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-top: 10px;
+  }
+
+  .hints { display: grid; gap: 8px; margin-top: 16px; }
+  .hints li {
+    display: flex; gap: 12px; align-items: baseline;
+    background: var(--bg); border-radius: 10px; padding: 11px 14px;
+    font-size: 15.5px; outline: none;
+  }
+  .hints .tag {
+    flex: none; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent-ink);
+  }
+  .hint-row { margin-top: 14px; }
+
+  .badge-ok {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--ok);
+  }
+  .badge-ok svg { width: 15px; height: 15px; }
+
+  .photo {
+    display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: 10px; margin-top: 16px; background: var(--bg);
+  }
+  .body { margin-top: 12px; font-size: 17px; }
+  .card-actions { margin-top: 18px; }
+
+  /* ---------- Buttons & inputs ---------- */
+  .btn {
+    appearance: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 20px;
+    border: 1.5px solid transparent; border-radius: 12px;
+    font: 600 16px/1 var(--sans);
+    text-decoration: none; cursor: pointer;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:active { background: var(--accent-ink); }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:active { background: var(--bg); }
+  .btn-sm { min-height: 42px; padding: 0 16px; font-size: 15px; }
+  .btn-block { width: 100%; }
+  @media (hover: hover) {
+    .btn-primary:hover { background: var(--accent-ink); }
+    .btn-ghost:hover { border-color: #b9cfdc; }
+    .back:hover, .cb-nav:hover { background: rgba(31, 45, 58, .06); }
+    .clue-item:not(.locked):hover { background: #f1f7fa; }
+  }
+
+  .code-form { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .code-form label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .code-row { display: flex; gap: 10px; }
+  .code-input {
+    flex: 1; min-width: 0; min-height: 50px; padding: 0 14px;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fff;
+    color: var(--ink); font: 600 18px var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  }
+  .code-input::placeholder { color: #9aabb8; letter-spacing: .04em; text-transform: none; font-weight: 500; }
+  .code-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .code-input[aria-invalid="true"] { border-color: var(--accent); }
+  .error { color: var(--accent-ink); font-size: 14.5px; }
+  .error:not(:empty) { margin-top: 10px; }
+
+  /* ---------- Check-in ---------- */
+  .checkin { margin-top: 20px; }
+  .checkin-msg { margin-top: 10px; font-size: 14.5px; color: var(--muted); text-align: center; }
+  .checkin-msg.warn { color: var(--accent-ink); }
+  .code-form .btn-ghost { flex: none; }
+
+  /* ---------- Map ---------- */
+  .map {
+    height: 280px; margin-top: 14px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: #eef3f6; overflow: hidden; z-index: 0;
+  }
+  .map .leaflet-control-attribution { font-size: 10px; }
+  .pin span {
+    width: 30px; height: 30px; display: grid; place-items: center;
+    border-radius: 50%; border: 2.5px solid #fff;
+    background: var(--ok); color: #fff;
+    font: 700 13px/1 var(--sans);
+    box-shadow: 0 2px 6px rgba(31, 45, 58, .35);
+  }
+  .pin.here span { background: var(--accent); }
+  .map-pop strong { display: block; font-family: var(--serif); font-size: 15px; }
+  .map-pop span { color: var(--muted); font-size: 13px; }
+
+  /* ---------- Crossword ---------- */
+  .clue-bar {
+    position: sticky;
+    top: max(8px, env(safe-area-inset-top));
+    z-index: 3;
+    display: flex; align-items: center; gap: 4px;
+    margin: 16px 0 14px; padding: 6px;
+    min-height: 64px;
+    background: #e7f1f7; border-radius: 12px;
+    box-shadow: 0 6px 16px -12px rgba(31, 45, 58, .4);
+  }
+  .cb-body { flex: 1; min-width: 0; padding: 2px 4px; }
+  .cb-label {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .cb-text { font-size: 16px; line-height: 1.3; margin-top: 2px; }
+  .cb-nav {
+    flex: none; width: 40px; height: 44px;
+    display: grid; place-items: center;
+    border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .cb-nav svg { width: 20px; height: 20px; }
+
+  .grid-wrap { position: relative; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 3px;
+    max-width: calc(var(--cols) * 47px);
+    margin: 0 auto;
+    user-select: none; -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .blk { aspect-ratio: 1; }
+  .cell {
+    position: relative; aspect-ratio: 1;
+    display: grid; place-items: center;
+    border: 1.5px solid #c3d6e2; border-radius: 6px; background: #fff;
+    cursor: pointer;
+  }
+  .cell .num {
+    position: absolute; top: 2px; left: 4px;
+    font: 700 10px/1 var(--sans); color: var(--muted);
+  }
+  .cell .ltr { font: 600 clamp(18px, 5.6vw, 24px)/1 var(--serif); color: var(--ink); padding-top: 3px; }
+  .cell.shade { background: var(--shade); border-color: var(--gold-line); }
+  .cell.locked { background: #eef3f7; border-color: #dbe6ed; border-style: dashed; cursor: default; }
+  .cell.locked.shade { background: #fbf1d3; }
+  .cell.inword { background: var(--word); border-color: #9fc0d4; }
+  .cell.inword.shade { background: #ffde84; }
+  .cell.sel { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .cell.solved { border-color: #9ccdb2; }
+  .cell.solved .ltr { color: var(--ok); }
+  .cell.wrong .ltr { color: var(--accent-ink); }
+
+  .cw-input {
+    position: absolute; left: 0; top: 0;
+    width: 1px; height: 1px; padding: 0; border: 0;
+    opacity: 0; font-size: 16px; caret-color: transparent;
+    pointer-events: none;
+  }
+
+  .clues { display: grid; gap: 18px; margin-top: 22px; }
+  .clues h4 { font: 650 12px var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px 10px; }
+  .clue-item {
+    width: 100%; min-height: 42px;
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 9px 10px; border: 0; border-radius: 10px; background: transparent;
+    color: var(--ink); font: 15.5px/1.4 var(--sans); text-align: left; cursor: pointer;
+  }
+  .clue-item .n { flex: none; min-width: 1.3em; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .clue-item .len { flex: none; font-size: 13px; color: var(--muted); }
+  .clue-item .end { flex: none; margin-left: auto; align-self: center; display: grid; }
+  .clue-item .end svg { width: 17px; height: 17px; }
+  .clue-item .ok { display: none; color: var(--ok); }
+  .clue-item.solved .ok { display: grid; }
+  .clue-item.solved .t { color: var(--muted); }
+  .clue-item.active { background: var(--word); }
+  .clue-item.locked { color: #8797a4; cursor: default; }
+  .clue-item.locked .end { color: #a3b2bf; }
+
+  /* ---------- Photos of Uma ---------- */
+  .card-mem:not(:has(figure)) { display: none; }
+  .mem-strip {
+    display: flex; gap: 10px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin: 14px -20px 0; padding: 0 20px 2px;
+    scrollbar-width: none;
+  }
+  .mem-strip::-webkit-scrollbar { display: none; }
+  .mem-strip .mem { flex: 0 0 80%; scroll-snap-align: center; }
+  .mem-strip .mem:only-child { flex-basis: 100%; }
+  .zoom {
+    display: block; width: 100%; padding: 0; border: 0; background: var(--bg);
+    border-radius: 10px; overflow: hidden; cursor: zoom-in;
+  }
+  .zoom img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .mem figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .gallery .zoom img { aspect-ratio: 1; }
+  .gallery figcaption { font-size: 13px; margin-top: 6px; }
+
+  .lightbox {
+    width: min(560px, 94vw); max-width: none; max-height: none;
+    padding: 0; border: 0; background: transparent; overflow: visible;
+  }
+  .lightbox::backdrop { background: rgba(15, 23, 32, .9); }
+  .lightbox img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; border-radius: 12px; }
+  .lightbox p { margin-top: 12px; color: #fff; text-align: center; font-size: 15px; }
+  .lb-close {
+    position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px;
+    width: 44px; height: 44px; display: grid; place-items: center;
+    border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; cursor: pointer;
+  }
+  .lb-close svg { width: 22px; height: 22px; }
+
+  /* ---------- Wine game ---------- */
+  .tally { font-family: var(--serif); font-weight: 600; font-size: 18px; white-space: nowrap; }
+  .wine { display: grid; gap: 8px; margin-top: 16px; }
+  .wine-row { display: grid; grid-template-columns: 24px 1fr 1fr 20px; gap: 8px; align-items: center; }
+  .wine-head { font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .wine-n {
+    width: 24px; height: 24px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--bg);
+    font-size: 13px; font-weight: 700; color: var(--muted);
+  }
+  .wine select {
+    appearance: none; -webkit-appearance: none;
+    width: 100%; min-height: 44px; padding: 0 26px 0 10px;
+    border: 1.5px solid var(--line); border-radius: 10px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235f7080' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center / 11px 8px;
+    color: var(--ink); font: 500 16px var(--sans);
+  }
+  .wine select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .wine-mark { display: grid; place-items: center; }
+  .wine-mark svg { width: 18px; height: 18px; }
+  .wine-mark .yes { color: var(--ok); }
+  .wine-mark .no { color: #a3b2bf; }
+
+  /* ---------- Secret word ---------- */
+  .secret-letters { display: flex; gap: 8px; margin-top: 12px; }
+  .secret-letters span {
+    width: 46px; height: 54px; display: grid; place-items: center;
+    border: 1.5px dashed var(--gold-line); border-radius: 10px; background: var(--gold-soft);
+    color: var(--gold); font: 600 28px var(--serif);
+  }
+  .secret-letters span.found { border-style: solid; border-color: var(--gold); background: #fff; }
+  .secret-note { margin-top: 12px; }
+
+  /* ---------- Finale ---------- */
+  .finale { text-align: center; padding: 30px 22px 26px; }
+  .finale h2 { font-size: 46px; margin-top: 10px; }
+  .finale .body { max-width: 30ch; margin-inline: auto; }
+  .reve { display: flex; justify-content: center; gap: 10px; margin: 24px 0 12px; }
+  .reve span {
+    width: 56px; height: 66px; display: grid; place-items: center;
+    border: 2px solid var(--gold); border-radius: 12px; background: var(--gold-soft);
+    color: var(--gold); font: 600 34px var(--serif);
+  }
+  .finale .card-actions { text-align: left; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reve span { animation: pop .55s cubic-bezier(.2, .9, .3, 1.35) both; }
+    .reve span:nth-child(2) { animation-delay: .09s; }
+    .reve span:nth-child(3) { animation-delay: .18s; }
+    .reve span:nth-child(4) { animation-delay: .27s; }
+  }
+  @keyframes pop {
+    from { transform: scale(.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @media (max-width: 360px) {
+    .wrap { padding-left: 14px; padding-right: 14px; }
+    .card { padding: 20px 16px; }
+    .mem-strip { margin-inline: -16px; padding-inline: 16px; }
+    .reve span { width: 50px; height: 60px; font-size: 30px; }
+  }
+
+  .noscript { margin: 40px auto; max-width: 480px; padding: 0 18px; text-align: center; }
+</style>
+</head>
+<body>
+<main id="app" class="wrap" tabindex="-1"></main>
+
+<dialog id="lightbox" class="lightbox" aria-label="Photo">
+  <button type="button" class="lb-close" data-close aria-label="Close photo">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<div id="sr" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<noscript><p class="noscript">This scavenger hunt needs JavaScript. Please turn it on and reload.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+     SETTINGS
+     ===================================================================== */
+
+  // Paste your Dropbox "file request" link here to show an "Add your photos"
+  // button on every unlocked stop and on the finale. Leave empty to hide it.
+  const DROPBOX_REQUEST_URL = 'https://www.dropbox.com/request/nm69eon62x1jwknf32c6';
+
+  const STORAGE_KEY = 'uma30-hunt-v2';
+
+  // "I'm here" check-in: unlocks a stop when her phone is within this many
+  // metres of it (plus some slack for GPS accuracy indoors). Codes still work.
+  const CHECKIN_RADIUS_M = 250;
+  const HASH_SEED = 30;
+
+  // Codes are stored as cyrb53 hashes so they can't be read at a glance.
+  // To change a code: open the page, run  hunt.hash('NEWCODE')  in the
+  // browser console, and paste the number into codeHash below.
+  const STOPS = [
+    {
+      name: 'Renew Body Wellness',
+      address: '49 W 8th St, 2nd Floor, New York, NY', lat: 40.73350, lng: -73.99850,
+      time: '11:00 am',
+      photo: 'photos/renew.jpg',
+      codeHash: 1886979526757586, // MOVED
+      clue: 'After the move, your muscles get a break. Go to the spa with your sister so you can feel brand new.',
+      hints: [
+        'The name starts with ‘Renew.’',
+        'It’s a wellness spa, and your sister likes to go here.',
+      ],
+      body: 'Relax. You’ve earned it. Ask your sister for the next code when you’re done.',
+    },
+    {
+      name: 'Au Cheval',
+      address: '33 Cortlandt Alley, New York, NY', lat: 40.718075, lng: -74.001974,
+      time: '12:45 pm',
+      photo: 'photos/aucheval.jpg',
+      codeHash: 8588082247824340, // BOOTH
+      clue: 'Lunch is a burger in Tribeca. The Chicago favorite.',
+      hints: [
+        'Think Booth, but with a real booth.',
+        'The diner is named after a horse.',
+      ],
+      body: 'Order whatever you want. Lunch is on us.',
+    },
+    {
+      name: 'Skin Contact',
+      address: '76 Orchard St, New York, NY', lat: 40.71820, lng: -73.99060,
+      time: '3:00 pm',
+      photo: 'photos/skincontact.jpg',
+      codeHash: 4467660778011128, // WINE
+      clue: 'Next up: wine on Orchard Street.',
+      hints: [
+        'The bar is named after a way of making wine.',
+        'It’s between Grand and Broome.',
+      ],
+      body: 'Your friends are here. Time for a little wine game.',
+      wine: true,
+    },
+    {
+      name: 'Bar Rêve',
+      address: '222 Smith St, Brooklyn, NY', lat: 40.68380, lng: -73.99250,
+      time: '5:00 pm',
+      photo: 'photos/bareve.jpg',
+      codeHash: 1480398323899138, // UMA30
+      clue: 'Final stop: Cobble Hill, at Smith and Butler.',
+      hints: [
+        'The bar’s name means ‘dream’ in French.',
+        'Look for a red velvet curtain.',
+      ],
+      final: true,
+    },
+  ];
+
+  // The crossword. r/c are the zero-based row/column of a word's first letter;
+  // dir is 'A' (across) or 'D' (down). A word's clue opens once its stop
+  // (0 = first stop) is unlocked. Numbers are assigned automatically.
+  const CROSSWORD = {
+    words: [
+      { a: 'BOXES',   q: 'What you packed all week',          stop: 0, r: 3, c: 0, dir: 'A' },
+      { a: 'ROBE',    q: 'Spa wear',                          stop: 0, r: 5, c: 3, dir: 'A' },
+      { a: 'MBA',     q: 'Your Booth degree',                 stop: 0, r: 7, c: 2, dir: 'D' },
+      { a: 'BURGER',  q: 'Au Cheval’s famous order',          stop: 1, r: 5, c: 5, dir: 'D' },
+      { a: 'YOLK',    q: 'Runny and gold on top',             stop: 1, r: 0, c: 6, dir: 'D' },
+      { a: 'CHICAGO', q: 'Where you studied',                 stop: 1, r: 1, c: 0, dir: 'A' },
+      { a: 'VINO',    q: 'Wine, in Italian',                  stop: 2, r: 6, c: 0, dir: 'D' },
+      { a: 'ORANGE',  q: 'Wine style made with grape skins',  stop: 2, r: 9, c: 0, dir: 'A' },
+      { a: 'CHEERS',  q: 'Said when glasses meet',            stop: 2, r: 1, c: 3, dir: 'D' },
+    ],
+    // Shaded squares [row, col], in the order they spell the secret word.
+    // R (ROBE) · E (BURGER) · V (VINO) · E (CHEERS)
+    secret: [[5, 3], [9, 5], [6, 0], [4, 3]],
+  };
+
+  // Photos of Uma, from the photos/ folder next to index.html.
+  // stop: 1–3 shows the photo on that stop's page once it's unlocked.
+  // Every photo here also appears in the gallery on the final page.
+  // Missing files are skipped, so it's fine to leave unused entries in.
+  const MEMORIES = [
+    { src: 'photos/uma-01.jpg', caption: '', stop: 1 },
+    { src: 'photos/uma-02.jpg', caption: '', stop: 1 },
+    { src: 'photos/uma-03.jpg', caption: '', stop: 2 },
+    { src: 'photos/uma-04.jpg', caption: '', stop: 2 },
+    { src: 'photos/uma-05.jpg', caption: '', stop: 3 },
+    { src: 'photos/uma-06.jpg', caption: '', stop: 3 },
+    { src: 'photos/uma-07.jpg', caption: '' },
+    { src: 'photos/uma-08.jpg', caption: '' },
+    { src: 'photos/uma-09.jpg', caption: '' },
+    { src: 'photos/uma-10.jpg', caption: '' },
+    { src: 'photos/uma-11.jpg', caption: '' },
+    { src: 'photos/uma-12.jpg', caption: '' },
+  ];
+
+  const FINAL_WORD = ['R', 'Ê', 'V', 'E'];
+  const WINE_OPTIONS = ['White', 'Red', 'Orange', 'Rosé', 'Sparkling'];
+  const WINE_ROWS = 6;
+
+  /* =====================================================================
+     HELPERS
+     ===================================================================== */
+
+  // cyrb53: small, fast, synchronous 53-bit string hash (works without HTTPS).
+  function cyrb53(str, seed = 0) {
+    let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (let i = 0, ch; i < str.length; i++) {
+      ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+    h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+    h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+
+  const normalizeCode = (s) => String(s || '').replace(/\s+/g, '').toUpperCase();
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+  const LAST = STOPS.length - 1;
+
+  const ICON = {
+    check: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    cross: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    back: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    fwd: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    arrow: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    pin: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17.5s5.5-5.1 5.5-9.3A5.5 5.5 0 004.5 8.2c0 4.2 5.5 9.3 5.5 9.3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="8.2" r="2" stroke="currentColor" stroke-width="1.8"/></svg>',
+    lock: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 9V6.8a3 3 0 016 0V9" stroke="currentColor" stroke-width="1.6"/></svg>',
+    camera: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 7.2c0-.9.7-1.7 1.7-1.7h1.6l1.2-1.8h5l1.2 1.8h1.6c.9 0 1.7.8 1.7 1.7v7.1c0 .9-.8 1.7-1.7 1.7H4.7c-1 0-1.7-.8-1.7-1.7V7.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="10.6" r="2.9" stroke="currentColor" stroke-width="1.6"/></svg>',
+  };
+
+  /* =====================================================================
+     CROSSWORD MODEL (built once from CROSSWORD)
+     ===================================================================== */
+
+  const CW = (() => {
+    const key = (r, c) => `${r},${c}`;
+    const cells = new Map();
+    const words = CROSSWORD.words.map((w, id) => ({ ...w, id, cells: [], num: 0 }));
+    for (const w of words) {
+      for (let i = 0; i < w.a.length; i++) {
+        const r = w.r + (w.dir === 'D' ? i : 0);
+        const c = w.c + (w.dir === 'A' ? i : 0);
+        const k = key(r, c);
+        if (!cells.has(k)) cells.set(k, { k, r, c, ans: w.a[i], words: [], num: 0 });
+        const cell = cells.get(k);
+        if (cell.ans !== w.a[i]) console.error(`Crossword clash at row ${r}, col ${c}: ${cell.ans} vs ${w.a[i]}`);
+        cell.words.push(w.id);
+        w.cells.push(k);
+      }
+    }
+    const rows = Math.max(...[...cells.values()].map((x) => x.r)) + 1;
+    const cols = Math.max(...[...cells.values()].map((x) => x.c)) + 1;
+    let n = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const k = key(r, c);
+        const starts = words.filter((w) => w.cells[0] === k);
+        if (starts.length) { n += 1; cells.get(k).num = n; starts.forEach((w) => { w.num = n; }); }
+      }
+    }
+    const byNum = (a, b) => a.num - b.num;
+    const across = words.filter((w) => w.dir === 'A').sort(byNum);
+    const down = words.filter((w) => w.dir === 'D').sort(byNum);
+    const secret = CROSSWORD.secret.map(([r, c]) => key(r, c));
+    return { key, cells, words, rows, cols, across, down, order: [...across, ...down], secret };
+  })();
+
+  /* =====================================================================
+     STATE
+     ===================================================================== */
+
+  function freshState() {
+    return {
+      unlocked: 0,                       // number of stops unlocked (0..4)
+      page: 0,                           // stop page being viewed (0..3)
+      hints: STOPS.map(() => 0),         // hints revealed per stop
+      letters: {},                       // crossword letters { "r,c": "A" }
+      wine: Array.from({ length: WINE_ROWS }, () => ({ guess: '', answer: '' })),
+    };
+  }
+
+  function loadState() {
+    const s = freshState();
+    try {
+      const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (d && typeof d === 'object') {
+        if (Number.isInteger(d.unlocked)) s.unlocked = clamp(d.unlocked, 0, STOPS.length);
+        if (Number.isInteger(d.page)) s.page = d.page;
+        if (Array.isArray(d.hints)) {
+          s.hints = STOPS.map((st, i) => clamp(Number(d.hints[i]) || 0, 0, st.hints.length));
+        }
+        if (d.letters && typeof d.letters === 'object') {
+          for (const [k, v] of Object.entries(d.letters)) {
+            if (CW.cells.has(k) && /^[A-Z]$/.test(v)) s.letters[k] = v;
+          }
+        }
+        if (Array.isArray(d.wine)) {
+          s.wine = s.wine.map((_, i) => {
+            const r = d.wine[i] || {};
+            return {
+              guess: WINE_OPTIONS.includes(r.guess) ? r.guess : '',
+              answer: WINE_OPTIONS.includes(r.answer) ? r.answer : '',
+            };
+          });
+        }
+      }
+    } catch (e) { /* storage unavailable or corrupt: start fresh */ }
+    s.page = clamp(s.page, 0, maxPage(s));
+    return s;
+  }
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* private mode etc. */ }
+  }
+
+  const maxPage = (s) => Math.min(s.unlocked, LAST);
+
+  // Crossword selection (not saved): { k: "r,c", dir: "A" | "D" }
+  let sel = null;
+  let barMsg = '';
+
+  const isOpen = (w) => w.stop < state.unlocked;
+  const isSolved = (w) => isOpen(w) && w.cells.every((k) => state.letters[k] === CW.cells.get(k).ans);
+  const isEditable = (k) => CW.cells.get(k).words.some((i) => isOpen(CW.words[i]));
+  const isFixed = (k) => CW.cells.get(k).words.some((i) => isSolved(CW.words[i]));
+  const solvedIds = () => new Set(CW.words.filter(isSolved).map((w) => w.id));
+  const otherDir = (d) => (d === 'A' ? 'D' : 'A');
+  function wordAt(k, dir) {
+    const i = CW.cells.get(k).words.find((id) => CW.words[id].dir === dir);
+    return i === undefined ? null : CW.words[i];
+  }
+  function openWordAt(k, dir) {
+    const w = wordAt(k, dir);
+    return w && isOpen(w) ? w : null;
+  }
+  const currentWord = () => (sel ? openWordAt(sel.k, sel.dir) : null);
+
+  /* =====================================================================
+     VIEWS
+     ===================================================================== */
+
+  const photoHTML = (src) =>
+    src ? `<img class="photo" src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+
+  const uploadHTML = () => DROPBOX_REQUEST_URL
+    ? `<div class="card-actions"><a class="btn btn-ghost btn-block" href="${esc(DROPBOX_REQUEST_URL)}" target="_blank" rel="noopener noreferrer">${ICON.camera}Add your photos</a></div>`
+    : '';
+
+  function heroHTML() {
+    return `
+      <header class="hero">
+        <p class="eyebrow">Saturday, December 5 · New York</p>
+        <h1>Happy 30th, Uma</h1>
+        <p class="lede">A scavenger hunt through your New York. At each stop, a friend gives you a code. Enter it to unlock the next part.</p>
+        <img class="photo" src="photos/hero.jpg" alt="Uma" decoding="async" onerror="this.remove()">
+      </header>`;
+  }
+
+  function topbarHTML(p) {
+    return `
+      <header class="topbar">
+        <button type="button" class="back" data-action="back">${ICON.back}Back</button>
+        <span class="title">Uma’s 30th</span>
+        <span class="count">Stop ${p + 1} of ${STOPS.length}</span>
+      </header>`;
+  }
+
+  function progressHTML() {
+    const segs = STOPS.map((_, i) =>
+      `<span class="${i < state.unlocked ? 'done' : i === state.unlocked ? 'next' : ''}"></span>`).join('');
+    return `<div class="progress" role="img" aria-label="${state.unlocked} of ${STOPS.length} stops unlocked">${segs}</div>`;
+  }
+
+  function pendingHTML(p) {
+    const s = STOPS[p];
+    const used = state.hints[p];
+    const hints = s.hints.slice(0, used).map((h, i) =>
+      `<li tabindex="-1" id="hint-${i}"><span class="tag">Hint ${i + 1}</span><span>${esc(h)}</span></li>`).join('');
+    const hintBtn = used < s.hints.length
+      ? `<div class="hint-row"><button type="button" class="btn btn-ghost btn-sm" id="hint-btn" data-action="hint">${used ? 'Another hint' : 'Need a hint?'}</button></div>`
+      : '';
+    return `
+      <section class="card card--pending" aria-labelledby="clue-label">
+        <p class="eyebrow" id="clue-label">${p === 0 ? 'Your first clue' : 'Your next clue'}</p>
+        <p class="clue">${esc(s.clue)}</p>
+        ${hints ? `<ol class="hints">${hints}</ol>` : ''}
+        ${hintBtn}
+        ${CAN_LOCATE ? `
+        <div class="checkin">
+          <button type="button" class="btn btn-primary btn-block" data-action="checkin" id="checkin-btn">${ICON.pin}<span>I’m here</span></button>
+          <p class="checkin-msg${checkinWarn ? ' warn' : ''}" id="checkin-msg" aria-live="polite">${esc(checkinMsg || 'When you arrive, tap to check in with your location.')}</p>
+        </div>` : ''}
+        <form class="code-form" data-form="code" novalidate autocomplete="off">
+          <label for="code">${CAN_LOCATE ? 'Or enter a code from a friend' : 'Code from your friend'}</label>
+          <div class="code-row">
+            <input id="code" class="code-input" name="code" type="text" placeholder="Enter code"
+              value="${esc(codeDraft)}" autocapitalize="characters" autocomplete="off" autocorrect="off"
+              spellcheck="false" enterkeyhint="go" aria-describedby="code-error"${codeError ? ' aria-invalid="true"' : ''}>
+            <button type="submit" class="btn ${CAN_LOCATE ? 'btn-ghost' : 'btn-primary'}">Unlock</button>
+          </div>
+          <p class="error" id="code-error" role="alert">${esc(codeError)}</p>
+        </form>
+      </section>`;
+  }
+
+  function stopHTML(s, p) {
+    return `
+      <section class="card card--done" aria-labelledby="stop-name">
+        <p class="badge-ok">${ICON.check}Stop ${p + 1} · ${esc(s.time)}</p>
+        <h2 id="stop-name">${esc(s.name)}</h2>
+        ${photoHTML(s.photo)}
+        <p class="body">${esc(s.body)}</p>
+        ${uploadHTML()}
+      </section>`;
+  }
+
+  /* ---------- Map ---------- */
+
+  function mapHTML(final) {
+    if (!window.L || state.unlocked < 1) return '';
+    const n = Math.min(state.unlocked, STOPS.length);
+    return `
+      <section class="card" aria-labelledby="map-title">
+        <div class="section-head">
+          <h3 id="map-title">${final ? 'Your day' : 'Your route so far'}</h3>
+          <span class="muted small">${n} of ${STOPS.length} stops</span>
+        </div>
+        <div class="map" id="map" role="img" aria-label="Map of the stops you have unlocked: ${STOPS.slice(0, n).map((x) => esc(x.name)).join(', ')}"></div>
+      </section>`;
+  }
+
+  let mapInstance = null;
+
+  function destroyMap() {
+    if (mapInstance) { mapInstance.remove(); mapInstance = null; }
+  }
+
+  function initMap() {
+    const el = document.getElementById('map');
+    if (!el || !window.L) return;
+    const L = window.L;
+    const stops = STOPS.slice(0, Math.min(state.unlocked, STOPS.length));
+    mapInstance = L.map(el, {
+      scrollWheelZoom: false,
+      dragging: !L.Browser.mobile, // one-finger drags keep scrolling the page
+      touchZoom: true,
+      tap: false,
+    });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19,
+      subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    }).addTo(mapInstance);
+
+    const pts = stops.map((x) => [x.lat, x.lng]);
+    if (pts.length > 1) {
+      L.polyline(pts, { color: '#d6456b', weight: 3, opacity: 0.75, dashArray: '6 8' }).addTo(mapInstance);
+    }
+    stops.forEach((x, i) => {
+      const latest = i === stops.length - 1 && state.unlocked < STOPS.length;
+      const icon = L.divIcon({
+        className: `pin${latest ? ' here' : ''}`,
+        html: `<span>${i + 1}</span>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -14],
+      });
+      L.marker([x.lat, x.lng], { icon, title: x.name, keyboard: false })
+        .addTo(mapInstance)
+        .bindPopup(`<div class="map-pop"><strong>${esc(x.name)}</strong><span>${esc(x.time)} · ${esc(x.address)}</span></div>`);
+    });
+    if (pts.length === 1) mapInstance.setView(pts[0], 15);
+    else mapInstance.fitBounds(pts, { padding: [36, 36], maxZoom: 15 });
+  }
+
+  /* ---------- Photos of Uma ---------- */
+
+  function figureHTML(m) {
+    const cap = m.caption || '';
+    return `
+      <figure class="mem">
+        <button type="button" class="zoom" data-zoom="${esc(m.src)}" data-cap="${esc(cap)}" aria-label="Open photo${cap ? `: ${esc(cap)}` : ''}">
+          <img src="${esc(m.src)}" alt="${esc(cap || 'Uma')}" decoding="async" onerror="this.closest('figure').remove()">
+        </button>
+        ${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}
+      </figure>`;
+  }
+
+  function memoriesHTML(stopNumber) {
+    const list = MEMORIES.filter((m) => m.stop === stopNumber);
+    if (!list.length) return '';
+    return `
+      <section class="card card-mem" aria-label="Photos of Uma">
+        <p class="eyebrow">Celebrating you</p>
+        <div class="mem-strip">${list.map(figureHTML).join('')}</div>
+      </section>`;
+  }
+
+  function galleryHTML() {
+    if (!MEMORIES.length) return '';
+    return `
+      <section class="card card-mem" aria-labelledby="gallery-title">
+        <h3 id="gallery-title">Thirty years of Uma</h3>
+        <div class="gallery">${MEMORIES.map(figureHTML).join('')}</div>
+      </section>`;
+  }
+
+  /* ---------- Wine game ---------- */
+
+  function tallyText() {
+    const scored = state.wine.filter((r) => r.guess && r.answer);
+    if (!scored.length) return 'Not started';
+    const right = scored.filter((r) => r.guess === r.answer).length;
+    return `${right} of ${scored.length} correct`;
+  }
+
+  function wineMark(r) {
+    if (!r.guess || !r.answer) return '';
+    return r.guess === r.answer
+      ? `<span class="yes" title="Correct">${ICON.check}<span class="sr-only">Correct</span></span>`
+      : `<span class="no" title="Not this time">${ICON.cross}<span class="sr-only">Not this time</span></span>`;
+  }
+
+  function wineSelect(i, field, value, label) {
+    const opts = WINE_OPTIONS.map((o) => `<option${o === value ? ' selected' : ''}>${esc(o)}</option>`).join('');
+    return `<select data-row="${i}" data-field="${field}" aria-label="${esc(label)}"><option value="">—</option>${opts}</select>`;
+  }
+
+  function wineHTML() {
+    const rows = state.wine.map((r, i) => `
+      <div class="wine-row">
+        <span class="wine-n" aria-hidden="true">${i + 1}</span>
+        ${wineSelect(i, 'guess', r.guess, `Glass ${i + 1}, your guess`)}
+        ${wineSelect(i, 'answer', r.answer, `Glass ${i + 1}, real answer`)}
+        <span class="wine-mark">${wineMark(r)}</span>
+      </div>`).join('');
+    return `
+      <section class="card" aria-labelledby="wine-title">
+        <div class="section-head">
+          <h3 id="wine-title">Wine game</h3>
+          <span class="tally" id="wine-tally" aria-live="polite">${tallyText()}</span>
+        </div>
+        <p class="muted small section-note">Each friend hands you a different glass. Take one sip and guess the style. Your friend picks the real answer.</p>
+        <div class="wine">
+          <div class="wine-row wine-head" aria-hidden="true"><span></span><span>Your guess</span><span>Real answer</span><span></span></div>
+          ${rows}
+        </div>
+      </section>`;
+  }
+
+  /* ---------- Crossword ---------- */
+
+  function clueItemHTML(w) {
+    const open = isOpen(w);
+    return `
+      <li><button type="button" class="clue-item${open ? '' : ' locked'}" data-w="${w.id}"${open ? '' : ' aria-disabled="true"'}>
+        <span class="n">${w.num}</span>
+        <span class="t">${open ? esc(w.q) : `Opens at stop ${w.stop + 1}`}</span>
+        ${open ? `<span class="len">(${w.a.length})</span>` : ''}
+        <span class="end">${open ? `<span class="ok">${ICON.check}<span class="sr-only">Solved</span></span>` : ICON.lock}</span>
+      </button></li>`;
+  }
+
+  function puzzleHTML() {
+    let cells = '';
+    for (let r = 0; r < CW.rows; r++) {
+      for (let c = 0; c < CW.cols; c++) {
+        const k = CW.key(r, c);
+        const cell = CW.cells.get(k);
+        cells += cell
+          ? `<div class="cell${CW.secret.includes(k) ? ' shade' : ''}" data-k="${k}">${cell.num ? `<span class="num">${cell.num}</span>` : ''}<span class="ltr"></span></div>`
+          : '<div class="blk"></div>';
+      }
+    }
+    const list = (title, ws) => `<div><h4>${title}</h4><ol>${ws.map(clueItemHTML).join('')}</ol></div>`;
+    return `
+      <section class="card puzzle" id="puzzle" aria-labelledby="pz-title">
+        <div class="section-head">
+          <h3 id="pz-title">Crossword</h3>
+          <span class="muted small" id="cw-count"></span>
+        </div>
+        <p class="muted small section-note">New clues open at each stop. Shaded squares spell the secret word.</p>
+        <div class="clue-bar">
+          <button type="button" class="cb-nav" data-action="cb-prev" aria-label="Previous clue">${ICON.back}</button>
+          <div class="cb-body"><p class="cb-label" id="cb-label"></p><p class="cb-text" id="cb-text"></p></div>
+          <button type="button" class="cb-nav" data-action="cb-next" aria-label="Next clue">${ICON.fwd}</button>
+        </div>
+        <div class="grid-wrap">
+          <div class="grid" style="--cols:${CW.cols}" aria-hidden="true">${cells}</div>
+          <input id="cw-input" class="cw-input" type="text" autocapitalize="characters" autocomplete="off"
+            autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Crossword answer">
+        </div>
+        <div class="clues">${list('Across', CW.across)}${list('Down', CW.down)}</div>
+      </section>`;
+  }
+
+  // Updates the puzzle in place (keeps the keyboard open while typing).
+  function paintPuzzle() {
+    const root = document.getElementById('puzzle');
+    if (!root) return;
+    const solved = solvedIds();
+    const fixed = new Set();
+    solved.forEach((id) => CW.words[id].cells.forEach((k) => fixed.add(k)));
+    const wrong = new Set();
+    CW.words.forEach((w) => {
+      if (isOpen(w) && !solved.has(w.id) && w.cells.every((k) => state.letters[k])) {
+        w.cells.forEach((k) => { if (!fixed.has(k)) wrong.add(k); });
+      }
+    });
+    const cw = currentWord();
+    const inWord = new Set(cw ? cw.cells : []);
+
+    root.querySelectorAll('.cell').forEach((el) => {
+      const k = el.dataset.k;
+      el.classList.toggle('locked', !isEditable(k));
+      el.classList.toggle('solved', fixed.has(k));
+      el.classList.toggle('wrong', wrong.has(k));
+      el.classList.toggle('inword', inWord.has(k));
+      el.classList.toggle('sel', !!sel && sel.k === k);
+      el.querySelector('.ltr').textContent = state.letters[k] || '';
+    });
+    root.querySelectorAll('.clue-item').forEach((el) => {
+      const id = Number(el.dataset.w);
+      el.classList.toggle('solved', solved.has(id));
+      el.classList.toggle('active', !!cw && cw.id === id);
+    });
+
+    const open = CW.words.filter(isOpen).length;
+    document.getElementById('cw-count').textContent = open ? `${solved.size} of ${open} solved` : 'Opens at stop 1';
+
+    const label = document.getElementById('cb-label');
+    const text = document.getElementById('cb-text');
+    if (barMsg) {
+      label.textContent = 'Not yet';
+      text.textContent = barMsg;
+    } else if (cw) {
+      label.textContent = `${cw.num} ${cw.dir === 'A' ? 'Across' : 'Down'} · ${solved.has(cw.id) ? 'Solved' : `${cw.a.length} letters`}`;
+      text.textContent = cw.q;
+    } else {
+      label.textContent = 'Crossword';
+      text.textContent = open
+        ? (solved.size === open && open === CW.words.length ? 'All solved. Nicely done.' : 'Tap a square or a clue to start.')
+        : 'Your first clues open when you unlock stop 1.';
+    }
+    const inp = document.getElementById('cw-input');
+    if (inp && cw && sel) {
+      const pos = cw.cells.indexOf(sel.k) + 1;
+      inp.setAttribute('aria-label', `${cw.num} ${cw.dir === 'A' ? 'Across' : 'Down'}: ${cw.q}. Letter ${pos} of ${cw.a.length}.`);
+    }
+
+    const secret = document.getElementById('secret');
+    if (secret) secret.outerHTML = secretHTML();
+  }
+
+  /* ---------- Secret word ---------- */
+
+  function secretHTML() {
+    const found = CW.secret.map((k) => (isFixed(k) ? CW.cells.get(k).ans : ''));
+    const n = found.filter(Boolean).length;
+    const spoken = found.map((l) => l || 'blank').join(', ');
+    return `
+      <section class="card card--gold" id="secret" aria-labelledby="secret-title">
+        <div class="section-head">
+          <p class="eyebrow" id="secret-title">Secret word</p>
+          <span class="muted small">${n} of ${found.length} letters</span>
+        </div>
+        <div class="secret-letters" role="img" aria-label="${spoken}">
+          ${found.map((l) => `<span class="${l ? 'found' : ''}">${l}</span>`).join('')}
+        </div>
+        <p class="muted small secret-note">${n === found.length ? 'You have every letter. Hold that thought.' : 'Solve the words with shaded squares to collect the letters.'}</p>
+      </section>`;
+  }
+
+  function nextHTML(p) {
+    const label = p + 1 < state.unlocked ? `Go to stop ${p + 2}` : 'Show my next clue';
+    return `<button type="button" class="btn btn-primary btn-block" data-action="next">${label}${ICON.arrow}</button>`;
+  }
+
+  function finaleHTML(s) {
+    return `
+      <section class="card card--done finale" aria-labelledby="finale-title">
+        <p class="eyebrow">Stop ${STOPS.length} · ${esc(s.time)}</p>
+        <h2 id="finale-title">Surprise!</h2>
+        <p class="body">You made it to Bar Rêve. Everyone you love is here.</p>
+        ${photoHTML(s.photo)}
+        <div class="reve" role="img" aria-label="${FINAL_WORD.join(' ')}">${FINAL_WORD.map((l) => `<span>${l}</span>`).join('')}</div>
+        <p class="muted">The word you spelled all day means ‘dream.’</p>
+        ${uploadHTML()}
+      </section>`;
+  }
+
+  /* =====================================================================
+     RENDER
+     ===================================================================== */
+
+  const app = document.getElementById('app');
+  const sr = document.getElementById('sr');
+
+  function render({ keepScroll = false } = {}) {
+    const y = window.scrollY;
+    const p = state.page;
+    const s = STOPS[p];
+    const open = p < state.unlocked;
+
+    destroyMap();
+    let html = p === 0 ? heroHTML() : topbarHTML(p);
+    html += progressHTML();
+    if (!open) {
+      html += pendingHTML(p) + mapHTML(false) + puzzleHTML() + secretHTML();
+    } else if (s.final) {
+      html += finaleHTML(s) + mapHTML(true) + galleryHTML();
+    } else {
+      html += stopHTML(s, p) + memoriesHTML(p + 1);
+      if (s.wine) html += wineHTML();
+      html += nextHTML(p) + mapHTML(false) + puzzleHTML() + secretHTML();
+    }
+    app.innerHTML = html;
+    initMap();
+    paintPuzzle();
+    window.scrollTo(0, keepScroll ? y : 0);
+  }
+
+  function announce(msg) {
+    sr.textContent = '';
+    setTimeout(() => { sr.textContent = msg; }, 60);
+  }
+
+  /* =====================================================================
+     NAVIGATION (wired to the phone's back gesture via history)
+     ===================================================================== */
+
+  function resetTransient() {
+    codeDraft = ''; codeError = ''; sel = null; barMsg = ''; checkinMsg = ''; checkinWarn = false;
+  }
+
+  function goTo(p) {
+    p = clamp(p, 0, maxPage(state));
+    if (p === state.page) return;
+    state.page = p;
+    resetTransient();
+    save();
+    const depth = (history.state && history.state.depth) || 0;
+    history.pushState({ page: p, depth: depth + 1 }, '');
+    render();
+    app.focus({ preventScroll: true });
+  }
+
+  function goBack() {
+    if (state.page === 0) return;
+    if (history.state && history.state.depth > 0) { history.back(); return; }
+    state.page -= 1;
+    resetTransient();
+    save();
+    history.replaceState({ page: state.page, depth: 0 }, '');
+    render();
+    app.focus({ preventScroll: true });
+  }
+
+  window.addEventListener('popstate', (e) => {
+    const p = e.state && Number.isInteger(e.state.page) ? e.state.page : 0;
+    state.page = clamp(p, 0, maxPage(state));
+    resetTransient();
+    save();
+    render();
+  });
+
+  /* =====================================================================
+     ACTIONS
+     ===================================================================== */
+
+  function tryUnlock(raw) {
+    const p = state.page;
+    if (p !== state.unlocked) return;
+    const code = normalizeCode(raw);
+    const input = document.getElementById('code');
+    const err = document.getElementById('code-error');
+    if (code && cyrb53(code, HASH_SEED) === STOPS[p].codeHash) {
+      if (input) input.blur();
+      unlockStop(p);
+    } else {
+      codeError = code ? 'That code isn’t right. Check with your friend and try again.' : 'Enter the code from your friend.';
+      if (err) err.textContent = codeError;
+      if (input) { input.setAttribute('aria-invalid', 'true'); input.select(); }
+    }
+  }
+
+  function unlockStop(p) {
+    if (p !== state.unlocked) return;
+    state.unlocked = p + 1;
+    resetTransient();
+    save();
+    render();
+    app.focus({ preventScroll: true });
+    announce(STOPS[p].final ? 'Surprise! You made it.' : `Unlocked: ${STOPS[p].name}. New crossword clues are open.`);
+  }
+
+  function distanceM(lat1, lng1, lat2, lng2) {
+    const R = 6371000, rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+
+  function friendlyDistance(m) {
+    const miles = m / 1609.34;
+    if (miles < 0.2) return `${Math.max(100, Math.round((m * 3.281) / 50) * 50)} feet`;
+    return `${miles < 10 ? miles.toFixed(1) : Math.round(miles)} miles`;
+  }
+
+  function setCheckin(msg, warn) {
+    checkinMsg = msg; checkinWarn = !!warn;
+    const el = document.getElementById('checkin-msg');
+    if (el) { el.textContent = msg; el.classList.toggle('warn', !!warn); }
+  }
+
+  function setCheckinBusy(busy) {
+    const b = document.getElementById('checkin-btn');
+    if (!b) return;
+    b.disabled = busy;
+    b.querySelector('span').textContent = busy ? 'Checking…' : 'I’m here';
+  }
+
+  function checkIn() {
+    const p = state.page;
+    if (p !== state.unlocked || !CAN_LOCATE) return;
+    setCheckinBusy(true);
+    setCheckin('Finding you…');
+    navigator.geolocation.getCurrentPosition((pos) => {
+      setCheckinBusy(false);
+      if (state.page !== p || state.unlocked !== p) return;
+      const s = STOPS[p];
+      const d = distanceM(pos.coords.latitude, pos.coords.longitude, s.lat, s.lng);
+      const slack = Math.min(Number(pos.coords.accuracy) || 0, 200);
+      if (d - slack <= CHECKIN_RADIUS_M) {
+        unlockStop(p);
+      } else {
+        setCheckin(`Not quite. You’re about ${friendlyDistance(d)} away. Keep going, or ask a friend for the code.`, true);
+      }
+    }, (err) => {
+      setCheckinBusy(false);
+      setCheckin(err && err.code === 1
+        ? 'Location is off for this page. Ask a friend for the code instead.'
+        : 'Couldn’t find your location. Try again, or ask a friend for the code.', true);
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  }
+
+  function revealHint() {
+    const p = state.page;
+    const s = STOPS[p];
+    if (state.hints[p] >= s.hints.length) return;
+    const input = document.getElementById('code');
+    if (input) codeDraft = input.value;
+    state.hints[p] += 1;
+    save();
+    render({ keepScroll: true });
+    const n = state.hints[p];
+    const target = document.getElementById('hint-btn') || document.getElementById(`hint-${n - 1}`);
+    if (target) target.focus({ preventScroll: true });
+    announce(`Hint ${n}: ${s.hints[n - 1]}`);
+  }
+
+  /* ---------- Crossword interaction ---------- */
+
+  const SENTINEL = ' '; // keeps Backspace detectable on mobile keyboards
+
+  function resetInput(inp) {
+    inp.value = SENTINEL;
+    try { inp.setSelectionRange(1, 1); } catch (e) { /* noop */ }
+  }
+
+  function placeInput() {
+    const inp = document.getElementById('cw-input');
+    const el = sel && document.querySelector(`.cell[data-k="${sel.k}"]`);
+    if (inp && el) {
+      inp.style.top = `${el.offsetTop}px`;
+      inp.style.left = `${el.offsetLeft}px`;
+    }
+  }
+
+  function focusInput() {
+    const inp = document.getElementById('cw-input');
+    if (!inp || !sel) return;
+    placeInput();
+    inp.focus();
+    resetInput(inp);
+  }
+
+  function selectWord(w) {
+    // Start on the first square if it's locked (typing its letter steps past it);
+    // otherwise on the first empty square.
+    const k = isFixed(w.cells[0])
+      ? w.cells[0]
+      : (w.cells.find((x) => !isFixed(x) && !state.letters[x]) || w.cells[0]);
+    sel = { k, dir: w.dir };
+    barMsg = '';
+  }
+
+  function stepInWord(w, k, delta) {
+    let i = w.cells.indexOf(k) + delta;
+    while (i >= 0 && i < w.cells.length) {
+      if (!isFixed(w.cells[i])) return w.cells[i];
+      i += delta;
+    }
+    return null;
+  }
+
+  // Moves to the next (or previous) open clue. Returns false if none.
+  function moveToWord(from, delta, unsolvedOnly) {
+    const list = CW.order;
+    const n = list.length;
+    const start = from ? list.indexOf(from) : (delta > 0 ? -1 : 0);
+    for (let s = 1; s <= n; s++) {
+      const w = list[(((start + delta * s) % n) + n) % n];
+      if (isOpen(w) && (!unsolvedOnly || !isSolved(w))) { selectWord(w); return true; }
+    }
+    return false;
+  }
+
+  function onCellTap(k) {
+    if (!isEditable(k)) {
+      const first = Math.min(...CW.cells.get(k).words.map((i) => CW.words[i].stop));
+      sel = null;
+      barMsg = `This word opens at stop ${first + 1}.`;
+      paintPuzzle();
+      return;
+    }
+    barMsg = '';
+    if (sel && sel.k === k) {
+      if (openWordAt(k, otherDir(sel.dir))) sel.dir = otherDir(sel.dir);
+    } else {
+      let dir = sel ? sel.dir : 'A';
+      if (!openWordAt(k, dir)) dir = otherDir(dir);
+      sel = { k, dir };
+    }
+    paintPuzzle();
+    focusInput();
+  }
+
+  function onClueTap(id) {
+    const w = CW.words[id];
+    if (!isOpen(w)) {
+      sel = null;
+      barMsg = `This clue opens at stop ${w.stop + 1}.`;
+      paintPuzzle();
+      return;
+    }
+    selectWord(w);
+    paintPuzzle();
+    focusInput();
+  }
+
+  function typeLetter(L) {
+    let w = currentWord();
+    if (!w) return;
+    const after1 = (x) => w.cells[w.cells.indexOf(x) + 1] || null;
+
+    // On a solved word: letters that match it are absorbed (so typing a whole
+    // word never spills over); anything else starts the next open clue.
+    if (isSolved(w)) {
+      if (CW.cells.get(sel.k).ans === L) {
+        sel.k = after1(sel.k) || sel.k;
+        paintPuzzle();
+        placeInput();
+        return;
+      }
+      if (!moveToWord(w, 1, true)) return;
+      w = currentWord();
+    }
+
+    let k = sel.k;
+    if (isFixed(k)) {
+      // Typing a locked square's own letter just steps past it, so typing the
+      // whole word works as well as typing only the blanks.
+      if (CW.cells.get(k).ans === L) {
+        sel.k = after1(k) || k;
+        paintPuzzle();
+        placeInput();
+        return;
+      }
+      k = stepInWord(w, k, 1);
+      if (!k) return;
+    }
+    const before = solvedIds();
+    state.letters[k] = L;
+    save();
+    const after = solvedIds();
+    const newly = [...after].filter((id) => !before.has(id)).map((id) => CW.words[id]);
+    if (newly.length) announce(newly.map((x) => `${x.a} is correct.`).join(' '));
+
+    sel.k = after1(k) || k;
+    if (after.has(w.id) && CW.words.filter(isOpen).every(isSolved)) {
+      sel = null;
+      const inp = document.getElementById('cw-input');
+      if (inp) inp.blur();
+      announce(CW.words.every(isSolved) ? 'You solved the whole crossword.' : 'Every open clue is solved. More open at the next stop.');
+    }
+    paintPuzzle();
+    placeInput();
+  }
+
+  function backspace() {
+    const w = currentWord();
+    if (!w) return;
+    const k = sel.k;
+    if (!isFixed(k) && state.letters[k]) {
+      delete state.letters[k];
+    } else {
+      const prev = stepInWord(w, k, -1);
+      if (!prev) return;
+      sel.k = prev;
+      delete state.letters[prev];
+    }
+    save();
+    paintPuzzle();
+    placeInput();
+  }
+
+  function moveArrow(key) {
+    if (!sel) return;
+    const [dr, dc, dir] = {
+      ArrowUp: [-1, 0, 'D'], ArrowDown: [1, 0, 'D'], ArrowLeft: [0, -1, 'A'], ArrowRight: [0, 1, 'A'],
+    }[key];
+    if (sel.dir !== dir && openWordAt(sel.k, dir)) {
+      sel.dir = dir;
+    } else {
+      const cell = CW.cells.get(sel.k);
+      let r = cell.r + dr, c = cell.c + dc;
+      while (r >= 0 && r < CW.rows && c >= 0 && c < CW.cols) {
+        const k = CW.key(r, c);
+        if (CW.cells.has(k) && isEditable(k)) {
+          sel.k = k;
+          if (!openWordAt(k, sel.dir)) sel.dir = otherDir(sel.dir);
+          break;
+        }
+        r += dr; c += dc;
+      }
+    }
+    paintPuzzle();
+    placeInput();
+  }
+
+  /* ---------- Lightbox ---------- */
+
+  const lightbox = document.getElementById('lightbox');
+  function openPhoto(src, cap) {
+    if (!lightbox || typeof lightbox.showModal !== 'function') { window.open(src, '_blank', 'noopener'); return; }
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-img').alt = cap || 'Uma';
+    document.getElementById('lb-cap').textContent = cap || '';
+    lightbox.showModal();
+  }
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.closest('[data-close]')) lightbox.close();
+    });
+  }
+
+  /* =====================================================================
+     EVENTS (delegated, so they survive re-renders)
+     ===================================================================== */
+
+  app.addEventListener('click', (e) => {
+    const cell = e.target.closest('.cell');
+    if (cell) { onCellTap(cell.dataset.k); return; }
+    const clue = e.target.closest('.clue-item');
+    if (clue) { onClueTap(Number(clue.dataset.w)); return; }
+    const zoom = e.target.closest('[data-zoom]');
+    if (zoom) { openPhoto(zoom.dataset.zoom, zoom.dataset.cap); return; }
+
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const action = el.dataset.action;
+    if (action === 'hint') revealHint();
+    else if (action === 'checkin') checkIn();
+    else if (action === 'next') goTo(state.page + 1);
+    else if (action === 'back') goBack();
+    else if (action === 'cb-next' || action === 'cb-prev') {
+      barMsg = '';
+      if (moveToWord(currentWord(), action === 'cb-next' ? 1 : -1, false)) {
+        paintPuzzle();
+        focusInput();
+      } else {
+        barMsg = 'Clues open as you unlock each stop.';
+        paintPuzzle();
+      }
+    }
+  });
+
+  app.addEventListener('submit', (e) => {
+    const form = e.target.closest('[data-form="code"]');
+    if (!form) return;
+    e.preventDefault();
+    tryUnlock(form.elements.code.value);
+  });
+
+  app.addEventListener('keydown', (e) => {
+    if (e.target.id !== 'cw-input' || e.isComposing) return;
+    if (e.key === 'Backspace') { e.preventDefault(); backspace(); return; }
+    if (/^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault(); typeLetter(e.key.toUpperCase()); return;
+    }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (moveToWord(currentWord(), e.shiftKey ? -1 : 1, false)) { paintPuzzle(); placeInput(); }
+      return;
+    }
+    if (e.key.startsWith('Arrow')) { e.preventDefault(); moveArrow(e.key); return; }
+    if (e.key === 'Escape') e.target.blur();
+  });
+
+  app.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.id === 'cw-input') {
+      // Mobile keyboards that don't send usable keydown events land here.
+      const v = t.value;
+      if ((e.inputType && e.inputType.startsWith('delete')) || v.length < SENTINEL.length) {
+        backspace();
+      } else {
+        const letters = v.replace(/[^a-z]/gi, '');
+        if (letters) typeLetter(letters.slice(-1).toUpperCase());
+      }
+      resetInput(t);
+    } else if (t.id === 'code') {
+      codeDraft = t.value;
+      if (codeError) {
+        codeError = '';
+        t.removeAttribute('aria-invalid');
+        const err = document.getElementById('code-error');
+        if (err) err.textContent = '';
+      }
+    }
+  });
+
+  app.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.tagName !== 'SELECT' || !t.dataset.field) return;
+    const r = state.wine[Number(t.dataset.row)];
+    if (!r) return;
+    r[t.dataset.field] = WINE_OPTIONS.includes(t.value) ? t.value : '';
+    save();
+    const mark = t.closest('.wine-row').querySelector('.wine-mark');
+    if (mark) mark.innerHTML = wineMark(r);
+    const tally = document.getElementById('wine-tally');
+    if (tally) tally.textContent = tallyText();
+  });
+
+  /* =====================================================================
+     BOOT
+     ===================================================================== */
+
+  // Visit index.html?reset to clear saved progress (handy after testing).
+  const params = new URLSearchParams(location.search);
+  if (params.has('reset')) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* noop */ }
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  let codeDraft = '';
+  let codeError = '';
+  let checkinMsg = '';
+  let checkinWarn = false;
+  const CAN_LOCATE = 'geolocation' in navigator && window.isSecureContext !== false;
+  const state = loadState();
+
+  history.replaceState({ page: state.page, depth: 0 }, '');
+  render();
+
+  // Console helpers for you (not shown anywhere on the page).
+  window.hunt = {
+    hash: (code) => cyrb53(normalizeCode(code), HASH_SEED),
+    reset: () => { try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* noop */ } location.reload(); },
+  };
+})();
+</script>
+</body>
+</html>
